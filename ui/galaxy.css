@@ -1,0 +1,122 @@
+/* Deep-space gradient base */
+.stApp {
+    background:
+        radial-gradient(ellipse 60% 50% at 15% 0%,   rgba(90, 40, 180, 0.45) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 60% at 85% 100%, rgba(120, 40, 200, 0.40) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 50% 50%,  rgba(40, 20, 100, 0.35) 0%, transparent 70%),
+        linear-gradient(180deg, #050716 0%, #0B0B22 50%, #12082B 100%);
+    background-attachment: fixed;
+}
+
+/* Micro-star dust (≈40 tiny points, three depth layers) */
+.stApp::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(3px 3px at 5% 15%,  rgba(255,255,255,0.9), transparent 100%),
+        radial-gradient(3px 3px at 12% 42%, rgba(255,255,255,0.7), transparent 100%),
+        radial-gradient(3px 3px at 19% 78%, rgba(255,255,255,0.8), transparent 100%),
+        radial-gradient(3px 3px at 27% 22%, rgba(255,255,255,0.6), transparent 100%),
+        radial-gradient(3px 3px at 33% 55%, rgba(255,255,255,0.85), transparent 100%),
+        radial-gradient(3px 3px at 41% 88%, rgba(255,255,255,0.7), transparent 100%),
+        radial-gradient(3px 3px at 48% 12%, rgba(255,255,255,0.75), transparent 100%),
+        radial-gradient(3px 3px at 55% 68%, rgba(255,255,255,0.9), transparent 100%),
+        radial-gradient(3px 3px at 62% 34%, rgba(255,255,255,0.65), transparent 100%),
+        radial-gradient(3px 3px at 69% 82%, rgba(255,255,255,0.85), transparent 100%),
+        radial-gradient(3px 3px at 76% 18%, rgba(255,255,255,0.7), transparent 100%),
+        radial-gradient(3px 3px at 83% 58%, rgba(255,255,255,0.8), transparent 100%),
+        radial-gradient(3px 3px at 91% 27%, rgba(255,255,255,0.6), transparent 100%),
+        radial-gradient(3px 3px at 97% 73%, rgba(255,255,255,0.85), transparent 100%),
+        radial-gradient(3px 3px at 08% 62%, rgba(180,200,255,0.65), transparent 100%),
+        radial-gradient(3px 3px at 22% 38%, rgba(180,200,255,0.55), transparent 100%),
+        radial-gradient(3px 3px at 37% 8%,  rgba(180,200,255,0.7),  transparent 100%),
+        radial-gradient(3px 3px at 52% 92%, rgba(180,200,255,0.6),  transparent 100%),
+        radial-gradient(3px 3px at 67% 48%, rgba(180,200,255,0.55), transparent 100%),
+        radial-gradient(3px 3px at 79% 92%, rgba(180,200,255,0.65), transparent 100%),
+        radial-gradient(3px 3px at 94% 40%, rgba(180,200,255,0.6),  transparent 100%);
+    animation: twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+    0%   { opacity: 0.55; }
+    50%  { opacity: 1.0;  }
+    100% { opacity: 0.7;  }
+}
+
+/* Three bright star flares with violet halos */
+.stApp::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    /* Three big 4-point star flares (inline SVG, no image file) */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='%23ffffff'/><stop offset='30%' stop-color='%23b89cff' stop-opacity='0.95'/><stop offset='100%' stop-color='%237c5cff' stop-opacity='0'/></radialGradient></defs><g><circle cx='50' cy='50' r='18' fill='url(%23g)'/><path d='M50 0 L54 46 L100 50 L54 54 L50 100 L46 54 L0 50 L46 46 Z' fill='%23ffffff' opacity='0.95'/><path d='M50 22 L52 48 L78 50 L52 52 L50 78 L48 52 L22 50 L48 48 Z' fill='%23c6a8ff' opacity='0.85'/></g></svg>");
+    background-repeat: no-repeat;
+    background-position: 33% 48%, 14% 72%, 67% 88%;
+    background-size: 120px 120px, 80px 80px, 80px 80px;
+    filter: drop-shadow(0 0 12px rgba(160, 120, 255, 0.95))
+            drop-shadow(0 0 28px rgba(120, 80, 220, 0.75));
+    animation: heroTwinkle 5.5s ease-in-out infinite alternate;
+}
+@keyframes heroTwinkle {
+    0%   { opacity: 0.75; filter: drop-shadow(0 0 8px rgba(160,120,255,0.8))  drop-shadow(0 0 20px rgba(120,80,220,0.55)); }
+    100% { opacity: 1.0;  filter: drop-shadow(0 0 16px rgba(160,120,255,1.0)) drop-shadow(0 0 36px rgba(120,80,220,0.85)); }
+}
+@keyframes heroTwinkle {
+    0%   { opacity: 0.75; }
+    100% { opacity: 1.0;  }
+}
+
+/* Content above the stars */
+section[data-testid="stAppViewContainer"],
+section[data-testid="stSidebar"] {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+}
+
+/* Title gradient */
+h1 {
+    background: linear-gradient(90deg, #C6A8FF 0%, #7FD3FF 50%, #A88BFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 24px rgba(124, 92, 255, 0.35);
+}
+
+/* Metric cards */
+div[data-testid="stMetricValue"] {
+    color: #C6A8FF;
+    font-weight: 600;
+    text-shadow: 0 0 10px rgba(124, 92, 255, 0.35);
+}
+div[data-testid="stMetricLabel"] { color: #A6B0D6; }
+
+/* Tabs */
+button[data-baseweb="tab"] { color: #A6B0D6; }
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #7FD3FF;
+    border-bottom: 2px solid #7C5CFF;
+    text-shadow: 0 0 8px rgba(127, 211, 255, 0.5);
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background: rgba(15, 10, 38, 0.72);
+    border-right: 1px solid rgba(124, 92, 255, 0.25);
+    backdrop-filter: blur(8px);
+}
+
+/* Chart cards */
+div[data-testid="stPlotlyChart"] {
+    border: 1px solid rgba(124, 92, 255, 0.20);
+    border-radius: 12px;
+    padding: 6px;
+    background: rgba(10, 8, 30, 0.55);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 0 24px rgba(124, 92, 255, 0.08);
+}
